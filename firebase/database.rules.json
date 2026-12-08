@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "taxRules": {
+      ".read": true,
+      ".write": false
+    }
+  }
+}

@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{1359459D-2888-46F8-B154-5DDFBA6F7D80}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BDTaxCalculator", "src\BDTaxCalculator\BDTaxCalculator.csproj", "{81F5819A-9CEF-45D3-A36C-6F9FDB59B7CB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{F321DEFD-46E4-47AE-B8A4-F9CF002F92C8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BDTaxCalculator.Tests", "tests\BDTaxCalculator.Tests\BDTaxCalculator.Tests.csproj", "{5843652A-433A-4B95-A2CD-7AFF0C2BB616}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{81F5819A-9CEF-45D3-A36C-6F9FDB59B7CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81F5819A-9CEF-45D3-A36C-6F9FDB59B7CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81F5819A-9CEF-45D3-A36C-6F9FDB59B7CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81F5819A-9CEF-45D3-A36C-6F9FDB59B7CB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5843652A-433A-4B95-A2CD-7AFF0C2BB616}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5843652A-433A-4B95-A2CD-7AFF0C2BB616}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5843652A-433A-4B95-A2CD-7AFF0C2BB616}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5843652A-433A-4B95-A2CD-7AFF0C2BB616}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{81F5819A-9CEF-45D3-A36C-6F9FDB59B7CB} = {1359459D-2888-46F8-B154-5DDFBA6F7D80}
+		{5843652A-433A-4B95-A2CD-7AFF0C2BB616} = {F321DEFD-46E4-47AE-B8A4-F9CF002F92C8}
+	EndGlobalSection
+EndGlobal

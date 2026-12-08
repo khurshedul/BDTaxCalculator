@@ -1,0 +1,56 @@
+{
+  "taxRules": {
+    "years": {
+      "2025-26": {
+        "name": "Income year 2025-26 (AY 2026-27)",
+        "minimumTax": 5000,
+        "newTaxpayerMinimumTax": 1000,
+        "salaryExemptPercent": 33.3333,
+        "salaryExemptCap": 500000,
+        "rebateInvestmentPercent": 10,
+        "rebateIncomePercent": 3,
+        "rebateCap": 750000,
+        "disabledDependentExtra": 50000,
+        "thresholds": [
+          { "category": "General", "amount": 400000 },
+          { "category": "Woman / Age 65+", "amount": 450000 },
+          { "category": "Person with disability", "amount": 525000 },
+          { "category": "Third gender", "amount": 525000 },
+          { "category": "War-wounded gazetted freedom fighter", "amount": 550000 }
+        ],
+        "slabs": [
+          { "amount": 300000, "rate": 10 },
+          { "amount": 400000, "rate": 15 },
+          { "amount": 500000, "rate": 20 },
+          { "amount": 2000000, "rate": 25 },
+          { "rate": 30 }
+        ]
+      },
+      "2026-27": {
+        "name": "Income year 2026-27 (AY 2027-28)",
+        "minimumTax": 5000,
+        "newTaxpayerMinimumTax": 1000,
+        "salaryExemptPercent": 33.3333,
+        "salaryExemptCap": 500000,
+        "rebateInvestmentPercent": 10,
+        "rebateIncomePercent": 3,
+        "rebateCap": 750000,
+        "disabledDependentExtra": 50000,
+        "thresholds": [
+          { "category": "General", "amount": 400000 },
+          { "category": "Woman / Age 65+", "amount": 450000 },
+          { "category": "Person with disability", "amount": 525000 },
+          { "category": "Third gender", "amount": 525000 },
+          { "category": "War-wounded gazetted freedom fighter", "amount": 550000 }
+        ],
+        "slabs": [
+          { "amount": 300000, "rate": 10 },
+          { "amount": 400000, "rate": 15 },
+          { "amount": 500000, "rate": 20 },
+          { "amount": 2000000, "rate": 25 },
+          { "rate": 30 }
+        ]
+      }
+    }
+  }
+}

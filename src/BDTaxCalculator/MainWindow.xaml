@@ -1,0 +1,117 @@
+﻿<Window x:Class="BDTaxCalculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BD Income Tax Calculator" Height="720" Width="1000" FontSize="14" Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,8,0,2"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="4,3"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel>
+    <TextBlock x:Name="StatusText" DockPanel.Dock="Bottom" Margin="12,0,12,8" Foreground="DimGray"/>
+    <TabControl Margin="8">
+        <TabItem Header="Calculator">
+            <Grid Margin="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="340"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Tax year"/>
+                    <ComboBox x:Name="YearBox" SelectionChanged="YearBox_SelectionChanged"/>
+                    <TextBlock Text="Taxpayer category"/>
+                    <ComboBox x:Name="CategoryBox" DisplayMemberPath="Category"/>
+                    <CheckBox x:Name="DisabledDependentBox" Margin="0,10,0,0" Content="Parent/guardian of a person with disability"/>
+                    <CheckBox x:Name="NewTaxpayerBox" Margin="0,6,0,0" Content="New taxpayer (first return)"/>
+                    <TextBlock Text="Annual salary income (gross)"/>
+                    <TextBox x:Name="SalaryBox"/>
+                    <TextBlock Text="Other income (business, rent, interest etc.)"/>
+                    <TextBox x:Name="OtherIncomeBox"/>
+                    <TextBlock Text="Eligible investment / donation"/>
+                    <TextBox x:Name="InvestmentBox"/>
+                    <TextBlock Text="Tax already paid (TDS / AIT)"/>
+                    <TextBox x:Name="AlreadyPaidBox"/>
+                    <Button Content="Calculate" Margin="0,16,0,0" Padding="6" IsDefault="True" Click="Calculate_Click"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="20,8,0,0">
+                    <DataGrid x:Name="LinesGrid" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                              CanUserSortColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Slab" Binding="{Binding Slab}" Width="*"/>
+                            <DataGridTextColumn Header="Income" Binding="{Binding Income, StringFormat=N0}" Width="130"/>
+                            <DataGridTextColumn Header="Rate %" Binding="{Binding Rate}" Width="80"/>
+                            <DataGridTextColumn Header="Tax" Binding="{Binding Tax, StringFormat=N0}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock x:Name="SummaryText" FontFamily="Consolas" FontSize="15" Margin="0,16,0,0"/>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+        <TabItem Header="Tax rules">
+            <Grid Margin="12">
+                <Grid.Resources>
+                    <Style TargetType="TextBox">
+                        <Setter Property="Padding" Value="4,3"/>
+                        <Setter Property="IsReadOnly" Value="True"/>
+                    </Style>
+                </Grid.Resources>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <ComboBox x:Name="RulesYearBox" Width="300" SelectionChanged="RulesYearBox_SelectionChanged"/>
+                    <TextBlock Text="Rules come from Firebase. Edit them in the Firebase console." Margin="16,0,0,0" VerticalAlignment="Center" Foreground="DimGray"/>
+                </StackPanel>
+                <Grid Grid.Row="1" Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="RulesPanel" Margin="0,0,16,0">
+                            <TextBlock Text="Year name"/>
+                            <TextBox Text="{Binding Name}"/>
+                            <TextBlock Text="Minimum tax"/>
+                            <TextBox Text="{Binding MinimumTax}"/>
+                            <TextBlock Text="Minimum tax for new taxpayer"/>
+                            <TextBox Text="{Binding NewTaxpayerMinimumTax}"/>
+                            <TextBlock Text="Salary exemption % (of salary)"/>
+                            <TextBox Text="{Binding SalaryExemptPercent}"/>
+                            <TextBlock Text="Salary exemption cap"/>
+                            <TextBox Text="{Binding SalaryExemptCap}"/>
+                            <TextBlock Text="Rebate % of investment"/>
+                            <TextBox Text="{Binding RebateInvestmentPercent}"/>
+                            <TextBlock Text="Rebate % of taxable income"/>
+                            <TextBox Text="{Binding RebateIncomePercent}"/>
+                            <TextBlock Text="Rebate cap"/>
+                            <TextBox Text="{Binding RebateCap}"/>
+                            <TextBlock Text="Extra threshold for parent of disabled person"/>
+                            <TextBox Text="{Binding DisabledDependentExtra}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Tax-free thresholds" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <DataGrid x:Name="ThresholdGrid" AutoGenerateColumns="False" CanUserSortColumns="False" HeadersVisibility="Column" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="*"/>
+                                <DataGridTextColumn Header="Amount" Binding="{Binding Amount}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock Text="Slabs after threshold, in order (empty amount = rest of income)" FontWeight="SemiBold" Margin="0,16,0,4" TextWrapping="Wrap"/>
+                        <DataGrid x:Name="SlabGrid" AutoGenerateColumns="False" CanUserSortColumns="False" HeadersVisibility="Column" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Amount" Binding="{Binding Amount, TargetNullValue=''}" Width="*"/>
+                                <DataGridTextColumn Header="Rate %" Binding="{Binding Rate}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </TabItem>
+    </TabControl>
+    </DockPanel>
+</Window>
