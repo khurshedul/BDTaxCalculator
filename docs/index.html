@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b6b3a">
+<title>BD Income Tax Calculator</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>BD Income Tax Calculator</h1>
+</header>
+<main>
+  <form id="form" novalidate>
+    <label>Income year
+      <select id="year"></select>
+    </label>
+    <label>Taxpayer category
+      <select id="category"></select>
+    </label>
+    <label class="check"><input type="checkbox" id="disabledDependent"> Parent of a disabled child</label>
+    <label class="check"><input type="checkbox" id="newTaxpayer"> New taxpayer</label>
+    <label>Yearly gross salary
+      <input id="salary" inputmode="decimal" autocomplete="off" placeholder="0">
+    </label>
+    <label>Other income
+      <input id="otherIncome" inputmode="decimal" autocomplete="off" placeholder="0">
+    </label>
+    <label>Investment (for rebate)
+      <input id="investment" inputmode="decimal" autocomplete="off" placeholder="0">
+    </label>
+    <label>Tax already paid (AIT/TDS)
+      <input id="alreadyPaid" inputmode="decimal" autocomplete="off" placeholder="0">
+    </label>
+    <p id="error" class="error" hidden></p>
+    <button type="submit">Calculate</button>
+  </form>
+
+  <section id="result" hidden>
+    <h2>Tax by slab</h2>
+    <table id="lines">
+      <thead><tr><th>Slab</th><th class="num">Income</th><th class="num">Rate</th><th class="num">Tax</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <h2>Summary</h2>
+    <table id="summary"><tbody></tbody></table>
+  </section>
+
+  <details id="rules">
+    <summary>Tax rules for this year</summary>
+    <table id="ruleValues"><tbody></tbody></table>
+    <h3>Tax-free thresholds</h3>
+    <table id="ruleThresholds"><tbody></tbody></table>
+    <h3>Slabs</h3>
+    <table id="ruleSlabs"><tbody></tbody></table>
+  </details>
+
+  <p class="note">Not an official NBR tool. Check the final figures in the e-Return before you submit.</p>
+</main>
+<footer id="status">Loading tax rules...</footer>
+<script src="app.js"></script>
+</body>
+</html>
