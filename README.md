@@ -26,7 +26,7 @@ Tax rules (thresholds, slabs, rebate and minimum tax) are loaded from Firebase w
 
 ## Download and run
 
-1. Download `BDTaxCalculator.exe` from [Releases](https://github.com/khurshedul/BDTaxCalculator/releases).
+1. visit https://khurshedul.github.io/BDTaxCalculator/.
 2. Double-click to run. No install and no .NET needed.
 3. If Windows shows "Windows protected your PC", click **More info → Run anyway** (the exe is not code-signed).
 
